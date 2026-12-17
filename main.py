@@ -7,11 +7,13 @@ Writes the one-line excuse an AI agent gives when its README says
 import os
 import sys
 
-LINE = (
-    "It works on my machine because my machine has seen things: three "
-    "uncommitted fixes, a config from 2019, and a folder named "
-    "final_FINAL_v2 that nobody is allowed to touch."
-)
+CLAIM = "It works on my machine because my machine has seen things: "
+EVIDENCE = [
+    "three uncommitted fixes, ",
+    "a config from 2019, ",
+    "and a folder named final_FINAL_v2 that nobody is allowed to touch.",
+]
+LINE = CLAIM + "".join(EVIDENCE)
 
 
 def output_dir() -> str:
